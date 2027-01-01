@@ -1,5 +1,9 @@
 # Rauschen · Kleinbasel
 
+**[RAUSCHEN 03 · Overnight mission](missions/03/MISSION.md)** · [Research](missions/03/RESEARCH.md) · [Work packages](missions/03/WORK.md) · [T3 operations](missions/03/RUN.md) · [Draft data requests](missions/03/REQUESTS.md)
+
+## Rauschen 01 · Frozen prototype
+
 Download [Rauschen.html](Rauschen.html) and open locally in a WebGL 2 browser. No server, keys, telemetry or runtime network requests.
 
 Start at the Krim-Linde BS016287 on Unterer Rheinweg. Reverse the wind from 221° to 41°. All 25 clear sightlines towards the river become blocked. The central ray meets a building 25 m away, with an estimated roof level 22.6 m above the tree base. Drag the pressure slider to see how much the result depends on an unknown speed reduction. Recorded restores direction. Scrub the station chart to replay the day's observations.
