@@ -1,0 +1,415 @@
+{
+ "version": "rauschen-geometry/1",
+ "algorithm": "sightlines",
+ "config": {
+  "half": 12,
+  "rays": 5,
+  "levels": [
+   0.5,
+   0.625,
+   0.75,
+   0.875,
+   1
+  ],
+  "reach": 100,
+  "step": 1
+ },
+ "trees": 617,
+ "directions": 36,
+ "kind": "geometry, no velocity",
+ "regression01": {
+  "tree": "BS016287",
+  "at221": {
+   "clear": 25,
+   "total": 25,
+   "first": null,
+   "angle": 0
+  },
+  "at41": {
+   "clear": 0,
+   "total": 25,
+   "first": {
+    "d": 25,
+    "above": 22.7
+   },
+   "angle": 26.9
+  }
+ },
+ "measuredRoofs": {
+  "at221": {
+   "clear": 25,
+   "total": 25,
+   "first": null,
+   "angle": 0
+  },
+  "at41": {
+   "clear": 0,
+   "total": 25,
+   "first": {
+    "d": 23,
+    "above": 19.3
+   },
+   "angle": 22.3
+  }
+ },
+ "sensitivity": {
+  "fan ±6°": {
+   "pairs": 22212,
+   "excludedOffSurvey": 0,
+   "meanChange": -0.001,
+   "meanAbsChange": 0.041,
+   "flipped": 0,
+   "rho": 0.92
+  },
+  "fan ±24°": {
+   "pairs": 22212,
+   "excludedOffSurvey": 0,
+   "meanChange": 0,
+   "meanAbsChange": 0.059,
+   "flipped": 0,
+   "rho": 0.871
+  },
+  "11 rays": {
+   "pairs": 22212,
+   "excludedOffSurvey": 0,
+   "meanChange": 0,
+   "meanAbsChange": 0.017,
+   "flipped": 0,
+   "rho": 0.992
+  },
+  "single ray": {
+   "pairs": 22212,
+   "excludedOffSurvey": 0,
+   "meanChange": 0.002,
+   "meanAbsChange": 0.081,
+   "flipped": 0.032,
+   "rho": 0.822
+  },
+  "step 0.5 m": {
+   "pairs": 22212,
+   "excludedOffSurvey": 0,
+   "meanChange": -0.001,
+   "meanAbsChange": 0.001,
+   "flipped": 0,
+   "rho": 0.999
+  },
+  "step 4 m": {
+   "pairs": 22212,
+   "excludedOffSurvey": 0,
+   "meanChange": 0.004,
+   "meanAbsChange": 0.004,
+   "flipped": 0,
+   "rho": 0.992
+  },
+  "reach 50 m": {
+   "pairs": 22212,
+   "excludedOffSurvey": 0,
+   "meanChange": 0.154,
+   "meanAbsChange": 0.154,
+   "flipped": 0.111,
+   "rho": 0.845
+  },
+  "reach 200 m": {
+   "pairs": 18388,
+   "excludedOffSurvey": 3824,
+   "meanChange": -0.081,
+   "meanAbsChange": 0.081,
+   "flipped": 0.04,
+   "rho": 0.742
+  },
+  "crown 30 to 80%": {
+   "pairs": 22212,
+   "excludedOffSurvey": 0,
+   "meanChange": -0.014,
+   "meanAbsChange": 0.014,
+   "flipped": 0,
+   "rho": 0.97
+  },
+  "top of crown only": {
+   "pairs": 22212,
+   "excludedOffSurvey": 0,
+   "meanChange": 0.028,
+   "meanAbsChange": 0.028,
+   "flipped": 0.017,
+   "rho": 0.991
+  },
+  "tree 20% lower": {
+   "pairs": 22212,
+   "excludedOffSurvey": 0,
+   "meanChange": -0.012,
+   "meanAbsChange": 0.012,
+   "flipped": 0,
+   "rho": 0.971
+  },
+  "tree 20% taller": {
+   "pairs": 22212,
+   "excludedOffSurvey": 0,
+   "meanChange": 0.024,
+   "meanAbsChange": 0.024,
+   "flipped": 0,
+   "rho": 0.956
+  }
+ },
+ "flatAgainstMeasuredRoofs": {
+  "trees": 436,
+  "pairs": 15696,
+  "meanAbsChange": 0.017,
+  "flipped": 0.001,
+  "rho": 0.968
+ },
+ "byDirection": [
+  {
+   "d": 0,
+   "clear": 0.316,
+   "open": 44,
+   "blocked": 211
+  },
+  {
+   "d": 10,
+   "clear": 0.201,
+   "open": 21,
+   "blocked": 324
+  },
+  {
+   "d": 20,
+   "clear": 0.104,
+   "open": 13,
+   "blocked": 443
+  },
+  {
+   "d": 30,
+   "clear": 0.064,
+   "open": 10,
+   "blocked": 513
+  },
+  {
+   "d": 40,
+   "clear": 0.06,
+   "open": 7,
+   "blocked": 521
+  },
+  {
+   "d": 50,
+   "clear": 0.079,
+   "open": 10,
+   "blocked": 484
+  },
+  {
+   "d": 60,
+   "clear": 0.096,
+   "open": 12,
+   "blocked": 465
+  },
+  {
+   "d": 70,
+   "clear": 0.103,
+   "open": 16,
+   "blocked": 459
+  },
+  {
+   "d": 80,
+   "clear": 0.111,
+   "open": 18,
+   "blocked": 436
+  },
+  {
+   "d": 90,
+   "clear": 0.112,
+   "open": 20,
+   "blocked": 446
+  },
+  {
+   "d": 100,
+   "clear": 0.104,
+   "open": 19,
+   "blocked": 468
+  },
+  {
+   "d": 110,
+   "clear": 0.086,
+   "open": 10,
+   "blocked": 490
+  },
+  {
+   "d": 120,
+   "clear": 0.082,
+   "open": 6,
+   "blocked": 488
+  },
+  {
+   "d": 130,
+   "clear": 0.086,
+   "open": 0,
+   "blocked": 440
+  },
+  {
+   "d": 140,
+   "clear": 0.148,
+   "open": 0,
+   "blocked": 367
+  },
+  {
+   "d": 150,
+   "clear": 0.257,
+   "open": 15,
+   "blocked": 265
+  },
+  {
+   "d": 160,
+   "clear": 0.333,
+   "open": 54,
+   "blocked": 207
+  },
+  {
+   "d": 170,
+   "clear": 0.365,
+   "open": 85,
+   "blocked": 167
+  },
+  {
+   "d": 180,
+   "clear": 0.332,
+   "open": 104,
+   "blocked": 249
+  },
+  {
+   "d": 190,
+   "clear": 0.292,
+   "open": 110,
+   "blocked": 315
+  },
+  {
+   "d": 200,
+   "clear": 0.256,
+   "open": 110,
+   "blocked": 381
+  },
+  {
+   "d": 210,
+   "clear": 0.247,
+   "open": 118,
+   "blocked": 412
+  },
+  {
+   "d": 220,
+   "clear": 0.25,
+   "open": 122,
+   "blocked": 409
+  },
+  {
+   "d": 230,
+   "clear": 0.268,
+   "open": 132,
+   "blocked": 382
+  },
+  {
+   "d": 240,
+   "clear": 0.299,
+   "open": 134,
+   "blocked": 354
+  },
+  {
+   "d": 250,
+   "clear": 0.3,
+   "open": 131,
+   "blocked": 335
+  },
+  {
+   "d": 260,
+   "clear": 0.299,
+   "open": 129,
+   "blocked": 307
+  },
+  {
+   "d": 270,
+   "clear": 0.271,
+   "open": 124,
+   "blocked": 351
+  },
+  {
+   "d": 280,
+   "clear": 0.267,
+   "open": 126,
+   "blocked": 378
+  },
+  {
+   "d": 290,
+   "clear": 0.246,
+   "open": 122,
+   "blocked": 418
+  },
+  {
+   "d": 300,
+   "clear": 0.238,
+   "open": 123,
+   "blocked": 427
+  },
+  {
+   "d": 310,
+   "clear": 0.235,
+   "open": 121,
+   "blocked": 424
+  },
+  {
+   "d": 320,
+   "clear": 0.254,
+   "open": 117,
+   "blocked": 380
+  },
+  {
+   "d": 330,
+   "clear": 0.315,
+   "open": 122,
+   "blocked": 291
+  },
+  {
+   "d": 340,
+   "clear": 0.366,
+   "open": 108,
+   "blocked": 218
+  },
+  {
+   "d": 350,
+   "clear": 0.382,
+   "open": 74,
+   "blocked": 170
+  }
+ ],
+ "fullReversal": 192,
+ "stable": [
+  {
+   "id": "BS017848",
+   "street": "Brantgasse",
+   "height": 10.3,
+   "variance": 0,
+   "reversal": 0,
+   "mean": 0
+  },
+  {
+   "id": "BS044002",
+   "street": "Brantgasse",
+   "height": 6.3,
+   "variance": 0,
+   "reversal": 0,
+   "mean": 0
+  }
+ ],
+ "sensitive": [
+  {
+   "id": "BS018478",
+   "street": "Unterer Rheinweg",
+   "height": 16.9,
+   "variance": 0.226,
+   "reversal": 1,
+   "mean": 0.506
+  },
+  {
+   "id": "BS016954",
+   "street": "Unterer Rheinweg",
+   "height": 10.5,
+   "variance": 0.222,
+   "reversal": 1,
+   "mean": 0.57
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "solver": "D2Q9 regularised, browser code",
+ "cavityRe100": [
+  {
+   "cells": 24,
+   "rmse": 0.0088
+  },
+  {
+   "cells": 48,
+   "rmse": 0.0041
+  }
+ ],
+ "block": [
+  {
+   "cellsPerHeight": 8,
+   "steps": 8000,
+   "wakeLengthOverH": 9.25,
+   "fluxOutOverIn": 1.0039,
+   "fluxMidOverIn": 1.0061,
+   "mlups": 8.5
+  },
+  {
+   "cellsPerHeight": 14,
+   "steps": 14000,
+   "wakeLengthOverH": 4,
+   "fluxOutOverIn": 0.9996,
+   "fluxMidOverIn": 1.0023,
+   "mlups": 8.6
+  }
+ ],
+ "note": "two-dimensional numerical checks, no measurement involved"
+}
