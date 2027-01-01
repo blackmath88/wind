@@ -1,0 +1,5 @@
+cache/
+node_modules/
+scene.json
+bundle.js
+.venv/

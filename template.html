@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rauschen · Kleinbasel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#132526;color:#f5f3e9;font:14px/1.45 Arial,sans-serif;display:grid;grid-template-columns:1fr 350px;height:100dvh}
+main{position:relative;overflow:hidden;background:#d4dad3;color:#1e3232}#city{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+header,footer{position:absolute;left:0;right:0;padding:22px 26px;pointer-events:none;background:linear-gradient(#e9eee6ed,transparent)}
+h1{font-size:36px;margin:0;letter-spacing:-2px;line-height:1.15}small,label{font:11px monospace;letter-spacing:1.25px;text-transform:uppercase}footer{bottom:0;background:linear-gradient(transparent,#e9eee6 80%);padding-top:54px;font-weight:600;font-size:12px}
+aside{padding:26px;overflow:auto}section{border-bottom:1px solid #ffffff30;padding:16px 0}section:first-child{padding-top:0}small,aside label{color:#b7cdca}header small{color:inherit}h2{font-size:22px;margin:6px 0 2px;letter-spacing:-.6px;line-height:1.15}p{margin:5px 0;color:#b7cdca;font-size:13px}strong{font-size:30px;letter-spacing:-1px}button{font:inherit;color:inherit;background:none;border:1px solid #ffffff50;border-radius:24px;padding:6px 13px;cursor:pointer}button:hover{background:#ffffff21}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px}input[type=range]{width:100%;margin:9px 0;accent-color:#ffc060;cursor:pointer}#profile{width:100%;height:88px;display:block}#open{color:#ffd18c}#chart{width:100%;height:46px;display:block;margin-bottom:-14px}
+nav{position:absolute;right:18px;top:20px;display:flex;gap:6px}nav button{background:#f7f8f1ed;border:0;font-size:13px}nav button:hover{background:white}
+details{margin-top:16px;color:#bdd0cb;font-size:12px}summary{cursor:pointer}a{color:inherit}b{font-weight:500}#needle{display:inline-block;font-size:22px;line-height:1}#scale{display:inline-block;width:85px;height:9px;border-radius:6px;background:linear-gradient(90deg,#057678,#83b872,#ff862f);margin:0 6px}#tip{margin-top:5px;font-weight:400}#error{position:absolute;top:40%;padding:30px}
+@media(max-width:760px){body{display:block;height:auto}main{height:54dvh}aside{overflow:visible;padding:18px}header,footer{padding:14px}h1{font-size:25px}nav{top:14px;right:10px}nav button{padding:6px 9px}header small{font-size:9px}footer{padding-top:36px}}
+</style>
+<main><canvas id="city" aria-label="3D view of Kleinbasel. Select a tree or use the Next tree button."></canvas><div id="error"></div>
+<header><h1>Rauschen</h1><small>Kleinbasel · Wind study 01</small></header>
+<nav><button id="focus">Tree view</button><button id="overview">District</button></nav>
+<footer>Blocked <span id="scale"></span> Open <span id="count"></span><div id="tip">Select a crown · Drag to orbit · Scroll to zoom · Right-drag to pan</div></footer></main>
+<aside>
+<section><div class="row"><small>Basel-Binningen</small><b id="clock"></b></div>
+<div><strong id="speed"></strong> km/h mean <span id="peak"></span></div>
+<svg id="chart" viewBox="0 0 300 46" preserveAspectRatio="none"></svg>
+<input id="time" type="range" min="0" aria-label="Station replay time">
+<p>1 Jan 2027 · CET · 10-minute wind and 1 s gust</p></section>
+<section>
+<div class="row"><label for="angle">Wind from</label><span id="needle">↓</span><b id="bearing"></b><button id="reset">Recorded</button></div>
+<input id="angle" type="range" min="0" max="359">
+<div class="row"><span id="mode"></span><button id="flip">Reverse 180°</button></div></section>
+<section>
+<div class="row"><small id="treeID"></small><button id="next">Next tree</button></div>
+<h2 id="species"></h2><p id="street"></p>
+<svg id="profile" viewBox="0 0 300 88" role="img" aria-label="Section showing buildings upwind of the selected tree"></svg>
+<div class="row"><b>100 m upwind</b><b id="open"></b></div>
+<p id="roof"></p></section>
+<section>
+<div class="row"><small>Pressure scenario</small><b id="pressure"></b></div>
+<p id="assumption"></p><input id="loss" aria-label="Assumed speed retained behind buildings in percent" type="range" min="0" max="100" value="50">
+<p>Hypothetical dynamic pressure using station mean. Local wind and tree loads are unknown.</p></section>
+<details><summary>Model, limitations &amp; data credits</summary>
+<p id="coverage"></p>
+<p>Five bearings (±12°) at five crown levels (50–100% of height). A roof above the ray blocks it. The section shows only the centre bearing, with height exaggerated. Colours encode open rays. Dashed traces indicate the incoming direction.</p>
+<p>Each open ray uses the station mean U. Blocked rays use your fraction f of U. We average ½ × 1.225 × speed² over rays. The fraction is a thought experiment. Real wakes, turbulence, corner acceleration, neighbouring trees and wind shear are absent. Never use this to assess safety.</p>
+<p>© <a href="https://data.bs.ch/explore/dataset/100052/">Stadtgärtnerei Basel</a> and <a href="https://www.geo.bs.ch/">Kanton Basel-Stadt, Amtliche Vermessung</a> · clipped and simplified. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Heights derived from © swisstopo swissSURFACE3D Raster 2023 and swissALTI3D 2025. Roof levels and nearby canopy returns are estimates. <a href="https://opendatadocs.meteoswiss.ch/a-data-groundbased/a1-automatic-weather-stations">MeteoSwiss</a> BAS excerpt, converted from UTC. Three.js MIT.</p></details>
+</aside><script>/*APP*/</script></html>
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
