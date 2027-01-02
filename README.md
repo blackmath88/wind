@@ -2,6 +2,21 @@
 
 **[RAUSCHEN 03 · Overnight mission](missions/03/MISSION.md)** · [Research](missions/03/RESEARCH.md) · [Work packages](missions/03/WORK.md) · [T3 operations](missions/03/RUN.md) · [Draft data requests](missions/03/REQUESTS.md)
 
+## Rauschen 03
+
+Open [Rauschen-03.html](Rauschen-03.html). Start with [MORNING.md](MORNING.md), then [science and limits](docs/03/SCIENCE.md) and [checks](docs/03/REVIEW.md).
+
+```sh
+npm ci && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+node build03.mjs     # Rauschen-03.html from src/ and data/, same bytes every time
+sh lab/check.sh      # all quick checks, no network
+sh lab/night.sh      # long solver runs, hours, can be resumed (needs gcc)
+```
+
+After new solver runs: `.venv/bin/python lab/tower.py; node lab/agreement.mjs; .venv/bin/python lab/export.py; node build03.mjs`. To rebuild `data/` from the public surveys: `sh lab/fetch.sh`, then `lab/extract_roofs.py` and `lab/scene.py`.
+
+Data format: [data/city.json](data/city.json) carries coordinate system, origin, axes, units, survey dates and input hashes. Outside the survey a roof height is `null`, and in computed air -128 means "no data", never calm. `node --test test03.mjs` checks this.
+
 ## Rauschen 01 · Frozen prototype
 
 Download [Rauschen.html](Rauschen.html) and open locally in a WebGL 2 browser. No server, keys, telemetry or runtime network requests.

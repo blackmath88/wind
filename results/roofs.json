@@ -1,0 +1,31 @@
+{
+ "cells": 1012902,
+ "flat01": {
+  "bias": 1.16,
+  "mae": 1.85,
+  "p95": 10.76
+ },
+ "lod2": {
+  "bias": -0.4,
+  "mae": 0.57,
+  "p95": 2.19
+ },
+ "roofOnlyIn01": 20761,
+ "roofOnlyInLod2": 80547,
+ "buildings": 1763,
+ "trees": 617,
+ "candidates": 848,
+ "omitted": {
+  "height": 133,
+  "planting": 98,
+  "samples": 0
+ },
+ "sizes": {
+  "scene01.json": 352762,
+  "roof.gz": 199955,
+  "owner.gz": 63410,
+  "mesh.gz": 260837,
+  "terrain.gz": 25314,
+  "city.json": 185828
+ }
+}

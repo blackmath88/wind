@@ -1,0 +1,18 @@
+// Two still plates next to the live tunnel: measured blocks, and the Sperrstrasse tower.
+import { app } from './data.js'
+const shade = v => v >= 1 ? `color-mix(in oklab, #d8481f ${Math.min(100, (v - 1) * 190 + 22)}%, #e9ddd2)` : `color-mix(in oklab, #1d5484 ${Math.min(100, (1 - v) * 120)}%, #e3e8ea)`
+export const blockSet = (wind, centre) => app.blocks.find(b => b.wind === wind && b.centre === centre)
+export function blocksPlate(wind, centre, computed) {
+  const B = blockSet(wind, centre), k = 400, a = -wind * Math.PI / 180, P = [-.4, 0, .4]
+  const cubes = P.flatMap(x => P.map(y => { const c = x === 0 && y === 0; return c && !centre ? `<rect x="${(x - .1) * k}" y="${(-y - .1) * k}" width="80" height="80" fill="none" stroke="#14232b" stroke-opacity=".35" stroke-dasharray="4 4"/>` : `<rect x="${(x - .1) * k}" y="${(-y - .1) * k}" width="80" height="80" fill="#f7f8f6" stroke="#14232b" stroke-width="${c && centre === 2 ? 3 : 1}"/>${c && centre === 2 ? '<text y="4" text-anchor="middle">twice as tall</text>' : ''}` })).join('')
+  const dots = B.points.map(([x, y, m, clear, s]) => { const v = computed ? s : m; if (v === null) return ''; const t = `${v.toFixed(2)} times the approach wind. ${clear} of 5 sightlines clear.`; return `<circle cx="${x * k}" cy="${-y * k}" r="${3.5 + 5.2 * Math.min(1.5, v)}" style="fill:${shade(v)}" stroke="${clear >= 4 ? '#14232b' : 'none'}" stroke-width="1.6"><title>${t}</title></circle>` }).join('')
+  const dx = Math.cos(a), dy = -Math.sin(a), arrows = [-90, -45, 0, 45, 90].map(o => { const sx = -dx * 262 - dy * o, sy = -dy * 262 + dx * o; return `<path d="M${sx} ${sy}l${dx * 42} ${dy * 42}" stroke="#14232b" stroke-width="1.5" marker-end="url(#tip)"/>` }).join('')
+  return `<svg viewBox="-285 -285 570 570" role="img" aria-label="Plan of nine blocks with 120 points"><defs><marker id="tip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#14232b"/></marker></defs>${arrows}${cubes}${dots}</svg>`
+}
+export function towerPlate() {
+  const t = app.tower, c = t.computed, X = v => 70 + (v + .2) * 380, Y = z => 400 - z * 11.4, line = (k, col, z = t.z, arr = t[k]) => `<polyline fill="none" stroke="${col}" stroke-width="2.2" points="${arr.map((v, i) => `${X(v)},${Y(z[i])}`).join(' ')}"/>`
+  const ax = [0, .5, 1].map(v => `<path d="M${X(v)} 400V30" stroke="#14232b" stroke-opacity=".14"/><text x="${X(v)}" y="420" text-anchor="middle">${v}</text>`).join('') + [0, 10, 20, 30].map(z => `<text x="58" y="${Y(z) + 4}" text-anchor="end">${z} m</text>`).join('')
+  const band = c ? `<polygon fill="#d8481f" fill-opacity=".14" points="${[...c.z.map((z, i) => `${X(c.lo[i])},${Y(z)}`), ...c.z.map((z, i) => `${X(c.hi[i])},${Y(z)}`).reverse()].join(' ')}"/>${line('', '#d8481f', c.z, c.mean)}` : ''
+  const wh = t.z.map((z, i) => t.uLo[i] === null ? '' : `<path d="M${X(t.uLo[i])} ${Y(z)}H${X(t.uHi[i])}" stroke="#14232b" stroke-opacity=".5"/>`).join('')
+  return `<svg viewBox="0 0 640 446" role="img" aria-label="Wind profile at the Sperrstrasse tower, measured and computed"><path d="M70 ${Y(14.6)}H590" stroke="#1d5484" stroke-dasharray="4 4"/><text x="590" y="${Y(14.6) - 6}" text-anchor="end">mean roof height, 14.6 m</text>${ax}${band}${wh}${line('u', '#14232b')}${t.u.map((u, i) => `<circle cx="${X(u)}" cy="${Y(t.z[i])}" r="5" fill="#14232b"/>`).join('')}<text x="${X(1.03)}" y="${Y(31.7) + 4}" text-anchor="end" style="fill:#14232b;font-weight:650">measured 2001 to 2002</text>${c ? `<text x="${X(.62)}" y="${Y(8)}" style="fill:#b3380f;font-weight:650">computed, modern roofs</text>` : ''}<text x="330" y="441" text-anchor="middle">wind along the tower-top direction, relative to 29 m height</text></svg>`
+}

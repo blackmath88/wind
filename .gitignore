@@ -3,3 +3,5 @@ node_modules/
 scene.json
 bundle.js
 .venv/
+lab/lbm
+__pycache__/

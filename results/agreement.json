@@ -1,0 +1,277 @@
+{
+ "kind": "geometry against computed flow, no observations",
+ "per": [
+  {
+   "run": "rhein-41-4",
+   "crowns": 59,
+   "excluded": 0,
+   "rhoClear": -0.236,
+   "rhoAngle": -0.416,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 57,
+   "meanBlocked": 0.168,
+   "blockedAbove80": 0,
+   "flux": [
+    1,
+    1.0019,
+    1.0039,
+    1.0027,
+    1.0019
+   ]
+  },
+  {
+   "run": "rhein-221-4",
+   "crowns": 59,
+   "excluded": 0,
+   "rhoClear": 0.556,
+   "rhoAngle": 0.555,
+   "nOpen": 52,
+   "meanOpen": 0.656,
+   "nBlocked": 2,
+   "meanBlocked": 0.16,
+   "blockedAbove80": 0,
+   "flux": [
+    1,
+    0.9997,
+    1.002,
+    1.0025,
+    1.0012
+   ]
+  },
+  {
+   "run": "sperr-11-2",
+   "crowns": 5,
+   "excluded": 0,
+   "rhoClear": 0.949,
+   "rhoAngle": 0.9,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 2,
+   "meanBlocked": 0.448,
+   "blockedAbove80": 1,
+   "flux": [
+    1,
+    1.0014,
+    1.0032,
+    1.0033,
+    1.0025
+   ]
+  },
+  {
+   "run": "sperr-41-2",
+   "crowns": 5,
+   "excluded": 0,
+   "rhoClear": null,
+   "rhoAngle": 0.6,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 5,
+   "meanBlocked": 0.545,
+   "blockedAbove80": 3,
+   "flux": [
+    1,
+    1.0014,
+    1.0033,
+    1.0033,
+    1.0028
+   ]
+  },
+  {
+   "run": "sperr-71-2",
+   "crowns": 5,
+   "excluded": 0,
+   "rhoClear": -0.354,
+   "rhoAngle": 0.1,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 4,
+   "meanBlocked": 0.494,
+   "blockedAbove80": 1,
+   "flux": [
+    1,
+    1.0018,
+    1.003,
+    1.003,
+    1.0026
+   ]
+  },
+  {
+   "run": "sperr-101-2",
+   "crowns": 5,
+   "excluded": 0,
+   "rhoClear": null,
+   "rhoAngle": 0.1,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 5,
+   "meanBlocked": 0.527,
+   "blockedAbove80": 1,
+   "flux": [
+    1,
+    1.0015,
+    1.0026,
+    1.0025,
+    1.002
+   ]
+  },
+  {
+   "run": "sperr-131-2",
+   "crowns": 5,
+   "excluded": 0,
+   "rhoClear": -0.354,
+   "rhoAngle": 0,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 4,
+   "meanBlocked": 0.837,
+   "blockedAbove80": 3,
+   "flux": [
+    1,
+    1.0018,
+    1.0037,
+    1.004,
+    1.0032
+   ]
+  },
+  {
+   "run": "sperr-161-2",
+   "crowns": 5,
+   "excluded": 0,
+   "rhoClear": 0.718,
+   "rhoAngle": -0.1,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 1,
+   "meanBlocked": 0.42,
+   "blockedAbove80": 0,
+   "flux": [
+    1,
+    1.0015,
+    1.0032,
+    1.0034,
+    1.0025
+   ]
+  },
+  {
+   "run": "sperr-191-2",
+   "crowns": 5,
+   "excluded": 0,
+   "rhoClear": -0.894,
+   "rhoAngle": -0.9,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 3,
+   "meanBlocked": 0.472,
+   "blockedAbove80": 0,
+   "flux": [
+    1,
+    1.0013,
+    1.0028,
+    1.0029,
+    1.0021
+   ]
+  },
+  {
+   "run": "sperr-221-2",
+   "crowns": 5,
+   "excluded": 0,
+   "rhoClear": 0.354,
+   "rhoAngle": 0.5,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 4,
+   "meanBlocked": 0.165,
+   "blockedAbove80": 0,
+   "flux": [
+    1,
+    1.0015,
+    1.0026,
+    1.0028,
+    1.0023
+   ]
+  },
+  {
+   "run": "sperr-251-2",
+   "crowns": 5,
+   "excluded": 0,
+   "rhoClear": null,
+   "rhoAngle": 0.3,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 5,
+   "meanBlocked": 0.209,
+   "blockedAbove80": 0,
+   "flux": [
+    1,
+    1.0016,
+    1.0024,
+    1.0022,
+    1.0017
+   ]
+  },
+  {
+   "run": "sperr-281-2",
+   "crowns": 5,
+   "excluded": 0,
+   "rhoClear": null,
+   "rhoAngle": 0,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 5,
+   "meanBlocked": 0.418,
+   "blockedAbove80": 1,
+   "flux": [
+    1,
+    1.0016,
+    1.003,
+    1.003,
+    1.0025
+   ]
+  },
+  {
+   "run": "sperr-311-2",
+   "crowns": 5,
+   "excluded": 0,
+   "rhoClear": null,
+   "rhoAngle": 0.4,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 5,
+   "meanBlocked": 0.351,
+   "blockedAbove80": 1,
+   "flux": [
+    1,
+    1.0014,
+    1.0032,
+    1.0032,
+    1.0024
+   ]
+  },
+  {
+   "run": "sperr-341-2",
+   "crowns": 5,
+   "excluded": 0,
+   "rhoClear": 0.354,
+   "rhoAngle": 0.7,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 1,
+   "meanBlocked": 0.116,
+   "blockedAbove80": 0,
+   "flux": [
+    1,
+    1.0018,
+    1.0035,
+    1.0035,
+    1.0027
+   ]
+  }
+ ],
+ "resolution": [],
+ "atlas": null,
+ "krimLinde": {
+  "41@4": 0.1225,
+  "221@4": 0.6504
+ }
+}
