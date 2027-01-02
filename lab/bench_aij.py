@@ -1,9 +1,10 @@
 """The solver against wind tunnel measurements (AIJ benchmark cases A and C, Zenodo, CC BY 4.0).
 python lab/bench_aij.py A CELLS_PER_B | C CELLS_PER_D WIND_DEG CENTRE(0D,1D,2D) SIGN"""
-import csv, json, sys, time
+import csv, json, os, sys, time
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, 'lab'); from flow import run
+TAU = float(os.environ.get('TAU', .5005))
 def table(f): r = list(csv.reader(open('data/aij/' + f, encoding='utf-8-sig'))); return r[0], r[1:]
 def score(p, o, W=.05, D=.25):
     """Inputs already divided by the reference speed. W is our choice, D = 0.25 follows VDI 3783-9. Not a certification."""
@@ -27,7 +28,7 @@ def rough(af):
 def solve(s, zs, prof, uref, scale, z0, turb, size, up=.06, through=(3, 6), threads=4):
     """turb: (height, rms per component) as measured in the tunnel. size: building height, sets the eddy size."""
     nx, ny, nz = s.shape; u = np.interp(zs, *prof) / uref * up; u[0] = 0; q = np.interp(zs, *turb) / uref * up; q[0] = 0; ft = nx / up
-    m, log = run(s, u, int(sum(through) * ft), int(through[0] * ft), 10, .5005, .12, 0, 0, threads, z0=z0 / scale, rms=q, eddy=size / scale); m = m / up; m[:, s] = np.nan; return m, log
+    m, log = run(s, u, int(sum(through) * ft), int(through[0] * ft), 10, TAU, .12, 0, 0, threads, z0=z0 / scale, rms=q, eddy=size / scale); m = m / up; m[:, s] = np.nan; return m, log
 if __name__ == '__main__' and sys.argv[1] == 'A':
     n = int(sys.argv[2]); b = .08; dx = b / n; cx, cy = int(5 * n), int(4.5 * n); s = np.zeros((int(14 * n), 2 * cy, int(6 * n) + 2), bool); s[:, :, 0] = True
     X = (np.arange(s.shape[0]) + .5 - cx) * dx; Y = (np.arange(s.shape[1]) + .5 - cy) * dx; Z = (np.arange(s.shape[2]) - .5) * dx
@@ -40,7 +41,7 @@ if __name__ == '__main__' and sys.argv[1] == 'A':
         points=[[*map(float, q[1:4]), *np.round(o, 3).tolist(), *[None if np.isnan(v) else round(float(v), 3) for v in p[:3]]] for q, o, p in zip(r, O, P)])
     g = [(x, interp(m, x / dx + cx - .5, cy - .5, .01 / dx + .5)[0]) for x in np.arange(.045, .4, .005)]; out['reattachmentXoverB'] = round(next((x for (x, u) in g if u > 0), np.nan) / b, 2)
     o0 = sorted((q[1], q[4]) for q in r if q[2] == 0 and q[3] == .01 and q[1] > .04); k = next(i for i in range(1, len(o0)) if o0[i][1] > 0); (xa, ua), (xb, ub) = o0[k-1], o0[k]; out['measuredZeroCrossingXoverB'] = round((xa - ua * (xb - xa) / (ub - ua)) / b, 2)
-    Path(f'results/aij-A-{n}.json').write_text(json.dumps(out)); np.savez_compressed(f'cache/aijA-{n}.npz', m=m.astype(np.float16)); print({k: v for k, v in out.items() if k != 'points'}, flush=True)
+    Path('cache').mkdir(exist_ok=True); Path(f'results/aij-A-{n}.json').write_text(json.dumps(out)); np.savez_compressed(f'cache/aijA-{n}.npz', m=m.astype(np.float16)); print({k: v for k, v in out.items() if k != 'points'}, flush=True)
 if __name__ == '__main__' and sys.argv[1] == 'C':
     n, wd, cb, sign = int(sys.argv[2]), float(sys.argv[3]), sys.argv[4], int(sys.argv[5]); D = .2; dx = D / n; a = np.radians(wd) * sign
     cx, cy = int(5.5 * n), int(5.5 * n); s = np.zeros((int(14 * n), 2 * cy, int(5 * n) + 2), bool); s[:, :, 0] = True
@@ -48,9 +49,9 @@ if __name__ == '__main__' and sys.argv[1] == 'C':
     for i in (-1, 0, 1):
         for j in (-1, 0, 1): h = D * (int(cb[0]) if i == j == 0 else 1); s |= ((abs(x - .4 * i) < D / 2) & (abs(y - .4 * j) < D / 2))[..., None] & (Z < h)[None, None]
     _, af = table('AF_caseC.csv'); af = np.array(af, float); UH = float(np.interp(D, af[:, 0], af[:, 1])); m, log = solve(s, Z, (af[:, 0], af[:, 1]), UH, dx, rough(af), (af[:, 0], af[:, 2] * .8), D, through=(3, 5))
-    _, r = table('RS_caseC.csv'); r = [q for q in r if float(q[1]) == wd and q[2] == cb]; P = []
+    _, r = table('RS_caseC.csv'); r = [q for q in r if float(q[1]) == wd and q[2] == cb]; P, V = [], []   # thermistors read scalar speed: P = sqrt(mean u^2) is close to it, V leaves the fluctuations out
     for q in r:
-        px, py = float(q[3]), float(q[4]); p = interp(m, (px * np.cos(a) + py * np.sin(a)) / dx + cx - .5, (-px * np.sin(a) + py * np.cos(a)) / dx + cy - .5, .02 / dx + .5); P.append(np.sqrt((p**2).sum()))
+        px, py = float(q[3]), float(q[4]); p = interp(m, (px * np.cos(a) + py * np.sin(a)) / dx + cx - .5, (-px * np.sin(a) + py * np.cos(a)) / dx + cy - .5, .02 / dx + .5); P.append(np.sqrt((p**2).sum())); V.append(np.linalg.norm(p[:3]))
     O = [float(q[6]) / UH for q in r]; base = float(np.interp(.02, af[:, 0], af[:, 1])) / UH
-    out = dict(case='AIJ C, 3 x 3 blocks', windDeg=wd, centre=cb, sign=sign, cellsPerD=n, z0=rough(af), shape=list(s.shape), steps=log[-1]['step'], seconds=log[-1]['seconds'], speed=score(P, O), baselineProfileOnly=score([base] * len(O), O), points=[[float(q[3]), float(q[4]), round(o, 3), None if np.isnan(p) else round(float(p), 3)] for q, o, p in zip(r, O, P)])
+    out = dict(case='AIJ C, 3 x 3 blocks', windDeg=wd, centre=cb, sign=sign, cellsPerD=n, z0=rough(af), shape=list(s.shape), steps=log[-1]['step'], seconds=log[-1]['seconds'], speed=score(P, O), speedOfMeanVector=score(V, O), baselineProfileOnly=score([base] * len(O), O), points=[[float(q[3]), float(q[4]), round(o, 3), None if np.isnan(p) else round(float(p), 3)] for q, o, p in zip(r, O, P)])
     Path(f'results/aij-C-{int(wd)}-{cb}-{"p" if sign > 0 else "m"}-{n}.json').write_text(json.dumps(out)); print({k: v for k, v in out.items() if k != 'points'}, flush=True)

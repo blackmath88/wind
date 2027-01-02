@@ -11,6 +11,7 @@ Tested on 2 January 2027 with Chrome on Linux, Intel UHD 630 graphics, network s
 | ![Reversed wind](img/reversed.jpg) | ![Long exposure](img/long-exposure.jpg) |
 | ![Live tunnel](img/tunnel.jpg) | ![Nine measured blocks](img/nine-blocks.jpg) |
 | ![200 leaves](img/leaves.jpg) | ![Tower profile](img/tower.jpg) |
+| ![Air in Sperrstrasse](img/sperrstrasse.jpg) | ![Nine blocks, computed](img/nine-blocks-computed.jpg) |
 | ![Guided walk](img/walk-sperrstrasse.jpg) | ![Without WebGL](img/no-webgl.jpg) |
 
 ## Results
@@ -32,21 +33,22 @@ Tested on 2 January 2027 with Chrome on Linux, Intel UHD 630 graphics, network s
 | No WebGL: plan with the same numbers | passes |
 | No network requests, no console errors | passes |
 
-Ready after about 1.5 seconds. 54 to 61 frames per second at 1440 × 900. First tunnel average after about 8 seconds. One file, 2.2 MB. Sizes tested: 1440 × 900, 1280 × 800, 1280 × 640, 1024 × 768, 390 × 844.
+Ready after about 1.5 seconds. 54 to 61 frames per second at 1440 × 900. First tunnel average after about 8 seconds. One file, 2.4 MB. Sizes tested: 1440 × 900, 1280 × 800, 1280 × 640, 1024 × 768, 390 × 844.
 
 ## Found and repaired in the second pass
 
 - The air looked like rain. It is now drawn as long, soft threads.
 - The long exposure burnt out to white. Darker now, so single streets stay readable.
 - The header fade washed over the panel on smaller screens.
-- The tower page spoke of a comparison with "0 directions". It now says that nothing was computed there yet.
+- The direction label slipped under the panel.
+- The computed view of the nine blocks showed the measured count.
 - The guided walk covered half of the nine blocks.
 - On slow computers the turning wind took up to ten seconds. It now follows the clock.
 - An earlier count called 118 points "fully blocked" although one of five lines was open. The strict count is 90, and the app uses it.
 
 ## Not checked
 
-- **No independent reviewer.** All checks were written and read by the same author.
+- The independent reviewer read and ran the science code, not the browser page. Findings and outcomes: [SCIENCE.md](SCIENCE.md#independent-review).
 - Firefox, Safari, a real phone, a screen reader. Contrast was judged by eye only.
 - Long use, or several hours of the live tunnel.
 - The `$refine-ui` skill is not installed here, so the second design pass was done by hand.

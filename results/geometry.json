@@ -58,7 +58,7 @@
    "excludedOffSurvey": 0,
    "meanChange": -0.001,
    "meanAbsChange": 0.041,
-   "flipped": 0,
+   "flipped": 0.029,
    "rho": 0.92
   },
   "fan ±24°": {
@@ -66,7 +66,7 @@
    "excludedOffSurvey": 0,
    "meanChange": 0,
    "meanAbsChange": 0.059,
-   "flipped": 0,
+   "flipped": 0.036,
    "rho": 0.871
   },
   "11 rays": {
@@ -74,7 +74,7 @@
    "excludedOffSurvey": 0,
    "meanChange": 0,
    "meanAbsChange": 0.017,
-   "flipped": 0,
+   "flipped": 0.01,
    "rho": 0.992
   },
   "single ray": {
@@ -82,7 +82,7 @@
    "excludedOffSurvey": 0,
    "meanChange": 0.002,
    "meanAbsChange": 0.081,
-   "flipped": 0.032,
+   "flipped": 0.039,
    "rho": 0.822
   },
   "step 0.5 m": {
@@ -90,7 +90,7 @@
    "excludedOffSurvey": 0,
    "meanChange": -0.001,
    "meanAbsChange": 0.001,
-   "flipped": 0,
+   "flipped": 0.001,
    "rho": 0.999
   },
   "step 4 m": {
@@ -98,7 +98,7 @@
    "excludedOffSurvey": 0,
    "meanChange": 0.004,
    "meanAbsChange": 0.004,
-   "flipped": 0,
+   "flipped": 0.004,
    "rho": 0.992
   },
   "reach 50 m": {
@@ -106,7 +106,7 @@
    "excludedOffSurvey": 0,
    "meanChange": 0.154,
    "meanAbsChange": 0.154,
-   "flipped": 0.111,
+   "flipped": 0.178,
    "rho": 0.845
   },
   "reach 200 m": {
@@ -114,7 +114,7 @@
    "excludedOffSurvey": 3824,
    "meanChange": -0.081,
    "meanAbsChange": 0.081,
-   "flipped": 0.04,
+   "flipped": 0.065,
    "rho": 0.742
   },
   "crown 30 to 80%": {
@@ -122,7 +122,7 @@
    "excludedOffSurvey": 0,
    "meanChange": -0.014,
    "meanAbsChange": 0.014,
-   "flipped": 0,
+   "flipped": 0.011,
    "rho": 0.97
   },
   "top of crown only": {
@@ -130,7 +130,7 @@
    "excludedOffSurvey": 0,
    "meanChange": 0.028,
    "meanAbsChange": 0.028,
-   "flipped": 0.017,
+   "flipped": 0.034,
    "rho": 0.991
   },
   "tree 20% lower": {
@@ -138,7 +138,7 @@
    "excludedOffSurvey": 0,
    "meanChange": -0.012,
    "meanAbsChange": 0.012,
-   "flipped": 0,
+   "flipped": 0.008,
    "rho": 0.971
   },
   "tree 20% taller": {
@@ -146,7 +146,7 @@
    "excludedOffSurvey": 0,
    "meanChange": 0.024,
    "meanAbsChange": 0.024,
-   "flipped": 0,
+   "flipped": 0.019,
    "rho": 0.956
   }
  },
@@ -154,7 +154,7 @@
   "trees": 436,
   "pairs": 15696,
   "meanAbsChange": 0.017,
-  "flipped": 0.001,
+  "flipped": 0.014,
   "rho": 0.968
  },
  "byDirection": [

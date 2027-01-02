@@ -1,0 +1,106 @@
+{
+ "directions": 12,
+ "z": [
+  3.6,
+  7.1,
+  11.3,
+  14.7,
+  17.9,
+  22.4,
+  26.1,
+  29.2,
+  31.7
+ ],
+ "mean": [
+  0.008,
+  0.034,
+  0.096,
+  0.261,
+  0.434,
+  0.705,
+  0.91,
+  1.0,
+  1.04
+ ],
+ "lo": [
+  -0.131,
+  -0.096,
+  -0.055,
+  0.028,
+  0.05,
+  0.328,
+  0.742,
+  0.923,
+  1.04
+ ],
+ "hi": [
+  0.111,
+  0.146,
+  0.344,
+  0.574,
+  0.789,
+  0.943,
+  1.006,
+  1.035,
+  1.04
+ ],
+ "atMeasuredHeights": [
+  0.008,
+  0.096,
+  0.261,
+  0.434,
+  0.705,
+  1.04
+ ],
+ "residual": [
+  -0.112,
+  -0.124,
+  -0.079,
+  -0.116,
+  -0.085,
+  -0.03
+ ],
+ "rmseBelowTop": 0.105,
+ "rmseInflowOnly": 0.453,
+ "rmseAtPaperCoordinate": 0.157,
+ "insideMeasuredSectorRange": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "streetLevelByDirection": {
+  "11": 0.111,
+  "41": -0.067,
+  "71": 0.03,
+  "101": 0.038,
+  "131": 0.045,
+  "161": -0.004,
+  "191": 0.034,
+  "221": 0.101,
+  "251": 0.017,
+  "281": -0.131,
+  "311": -0.04,
+  "341": -0.037
+ },
+ "scalarSpeed": [
+  0.107,
+  0.187,
+  0.334,
+  0.49,
+  0.737,
+  1.033
+ ],
+ "scalarSpeedMeasured": [
+  0.36,
+  0.37,
+  0.43,
+  0.6,
+  0.81,
+  1.07
+ ],
+ "rmseScalar": 0.158,
+ "headline": "Average miss 0.10, against 0.45 for a street without buildings.",
+ "text": "The computed wind is too slow at 5 of 5 heights. Near the ground it gives 0.01, the tower recorded 0.12. Counting gusts as well it is 0.11 against 0.36. It does get one thing right: in wind from the north-north-west the air in the street runs backwards, as the thesis describes."
+}

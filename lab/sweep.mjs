@@ -13,14 +13,14 @@ const variants = { 'fan ±6°': { half: 6 }, 'fan ±24°': { half: 24 }, '11 ray
 const one = v => {
   const o = { ...DEFAULTS, ...v }, got = run(v.scale ? trees.map(t => [t[0], t[1], t[2], t[3] * v.scale]) : trees, o), a = [], b = []
   got.forEach((r, i) => r.forEach((x, k) => { if (!x.off && !base[i][k].off) { a.push(base[i][k].f); b.push(x.f) } }))
-  return { pairs: a.length, excludedOffSurvey: trees.length * 36 - a.length, meanChange: round(mean(b.map((x, i) => x - a[i]))), meanAbsChange: round(mean(b.map((x, i) => Math.abs(x - a[i])))), flipped: round(b.filter((x, i) => Math.abs(x - a[i]) > .5).length / a.length), rho: round(spearman(a, b)) }
+  return { pairs: a.length, excludedOffSurvey: trees.length * 36 - a.length, meanChange: round(mean(b.map((x, i) => x - a[i]))), meanAbsChange: round(mean(b.map((x, i) => Math.abs(x - a[i])))), flipped: round(b.filter((x, i) => (x > .5) !== (a[i] > .5)).length / a.length), rho: round(spearman(a, b)) }
 }
 const names = Object.keys(variants), N = 4   // independent variants, split over workers, merged in a fixed order
 if (!isMainThread) { parentPort.postMessage(names.filter((_, i) => i % N === workerData).map(n => [n, one(variants[n])])); process.exit() }
 const jobs = [...Array(N).keys()].map(i => new Promise((ok, no) => new Worker(new URL(import.meta.url), { workerData: i }).once('message', ok).once('error', no)))
 // same trees, same rays, 01 flat roofs against measured roofs
 const shared = old.trees.filter(t => trees.some(u => u[6] === t[6])), A = run(shared, DEFAULTS, flat), B = run(shared, DEFAULTS), fa = A.flat().map(x => x.f), fb = B.flat().map(x => x.f)
-const roofs = { trees: shared.length, pairs: fa.length, meanAbsChange: round(mean(fa.map((x, i) => Math.abs(x - fb[i])))), flipped: round(fa.filter((x, i) => Math.abs(x - fb[i]) > .5).length / fa.length), rho: round(spearman(fa, fb)) }
+const roofs = { trees: shared.length, pairs: fa.length, meanAbsChange: round(mean(fa.map((x, i) => Math.abs(x - fb[i])))), flipped: round(fa.filter((x, i) => (x > .5) !== (fb[i] > .5)).length / fa.length), rho: round(spearman(fa, fb)) }
 const parts = Object.fromEntries((await Promise.all(jobs)).flat()), sens = Object.fromEntries(names.map(n => [n, parts[n]]))
 const byDir = dirs.map((d, k) => ({ d, clear: round(mean(base.map(r => r[k].f))), open: base.filter(r => r[k].f === 1).length, blocked: base.filter(r => r[k].f === 0).length }))
 const spread = trees.map((t, i) => ({ id: t[6], street: t[5], height: t[3], variance: round(mean(base[i].map(x => (x.f - mean(base[i].map(y => y.f))) ** 2))), reversal: round(Math.max(...dirs.map((_, k) => Math.abs(base[i][k].f - base[i][(k + 18) % 36].f)))), mean: round(mean(base[i].map(x => x.f))) }))

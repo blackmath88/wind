@@ -1,21 +1,21 @@
 # Good morning
 
-**Open [Rauschen-03.html](Rauschen-03.html) in Chrome.** One file, works offline. Status: **partial**. The app is complete, the overnight computing is not.
+**Open [Rauschen-03.html](Rauschen-03.html) in Chrome.** One file, works offline. The app and the Sperrstrasse calculation are complete.
 
 **Try three things**
 1. Click **Turn the wind around**. The Krim-Linde goes from 25 clear sightlines to none.
 2. Open **Wind tunnel**, then **Nine blocks**. Real measurements: of 90 points that cannot see the wind, 8 get more of it than the open approach.
 3. Open **Leaf** and release 200.
 
-**What we learned.** A blocked view is not shelter. Sightlines rank measured wind well along the streets (0.76) and badly when it hits the corners (0.35). Your 2003 tunnel was real, but its measurements are not public, and they concentrated on 21 to 100 m height.
+**What we learned.** A blocked view is not shelter. Sightlines rank measured wind well along the streets (0.76) and badly when it hits the corners (0.35). There, computed air does far better (0.84). Your 2003 tunnel was real, but its measurements are not public, and they concentrated on 21 to 100 m height.
 
-**What is measured:** roofs, trees, the station wind, the nine blocks, the 2001 tower profile. **Computed:** the dark air threads on the Rhine bank, for two wind directions. **Not validated for Basel.**
+**What is measured:** roofs, trees, the station wind, the nine blocks, the 2001 tower profile. **Computed:** the dark air threads, two wind directions on the Rhine and twelve in Sperrstrasse. **Not validated for Basel.**
 
-**Biggest failure.** The computer stopped abruptly at 00:12, while the solver and a browser test ran together. The cause is unknown, a crash under that load is possible. The air in Sperrstrasse was never computed, so the comparison with the tower is missing. Our solver also meets the usual accuracy bar for one block but not for nine.
+**First test against wind measured in Basel.** In Sperrstrasse the model misses the tower profile by 0.10 on average, where 1 is the wind above the roofs. **Biggest failure:** it is too calm everywhere, and at street level it has less than a third of the measured wind.
 
-**Blocked.** No Perplexity work ran. Dispatch could not keep to the 250 credits per turn.
+**Independent review:** twelve findings. Most were right and are corrected. Two limits remain: the buildings fill too much of the computed box, and the river bank is flat.
 
-**Recommendation.** Let `sh lab/night.sh` finish, with nothing else heavy running. It gives the first test against wind measured in Basel.
+**Recommendation.** Repeat three directions in a wider box with finer cells. That shows why the street is too calm.
 
 ---
 

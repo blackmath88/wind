@@ -1,6 +1,6 @@
 /* Small D3Q19 lattice Boltzmann flow solver for headless wind experiments.
    Regularised BGK collision, optional Smagorinsky eddy viscosity, full-way bounce-back walls.
-   cc -O3 -march=native -ffast-math -fopenmp lab/lbm.c -lm -o lab/lbm
+   cc -O3 -march=native -ffast-math -fno-finite-math-only -fopenmp lab/lbm.c -lm -o lab/lbm
    lbm case.txt solid.u8 inlet.f32 out.f32
    inlet.f32: nz mean speeds, then nz fluctuation amplitudes (rms per component)
    case.txt: nx ny nz steps spinup every tau cs mode ulid report cd eddy

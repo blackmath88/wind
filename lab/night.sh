@@ -1,7 +1,7 @@
 #!/bin/sh
 # Long solver runs, one after another, 4 threads. A step is skipped when its result exists, so the queue can be resumed.
 cd "$(dirname "$0")/.." || exit 1; P=.venv/bin/python
-[ -x lab/lbm ] || ${CC:-cc} -O3 -march=native -ffast-math -fopenmp lab/lbm.c -lm -o lab/lbm || exit 1
+[ -x lab/lbm ] || ${CC:-cc} -O3 -march=native -ffast-math -fno-finite-math-only -fopenmp lab/lbm.c -lm -o lab/lbm || exit 1
 r() { out=$1; shift; [ -s "$out" ] || nice -n 5 "$@" || echo "FAILED $*"; }
 c() { r "results/aij-C-${1%%.*}-$2-$3-10.json" $P lab/bench_aij.py C 10 $1 $2 $([ $3 = m ] && echo -1 || echo 1); }
 t() { r "results/turntable/$1-$(printf %03d $2)-$3.json" $P lab/turntable.py $1 $2 $3; }

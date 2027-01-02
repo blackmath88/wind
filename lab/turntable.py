@@ -12,6 +12,7 @@ SITES = dict(rhein=(230., 740., 170, 80, 120, 400, 120), sperr=(891., 632., 110,
 city = json.loads(Path('data/city.json').read_text())
 roof = np.frombuffer(gzip.decompress(Path('data/roof.gz').read_bytes()), '<u2').reshape(900, 1250) / 10.
 ter = np.frombuffer(gzip.decompress(Path('data/terrain.gz').read_bytes()), '<i2').reshape(181, 251) / 10.
+TAU = dict(rhein=.5005, sperr=.503)   # sperr at .5005 diverges for wind from 221 degrees, twice, on two machines
 TOWER = (891.4, 639.0)   # sonic booms, 1.7 m north of the canyon centreline beside Sperrstrasse 97 (Christen 2005, p. 26). Grid point 890/635 lies on the facade.
 def frame(deg):
     a = np.radians(deg); return np.array([-np.sin(a), np.cos(a)]), np.array([np.cos(a), np.sin(a)])   # downwind, cross in (x, z)
@@ -40,7 +41,7 @@ def inflow(z): return (np.maximum(z, 0) / 30) ** ALPHA
 def main(site, deg, dx, threads=4, tag='', through=(3, 4)):
     t0 = time.time(); s, zc, top = case(site, deg, dx); nx, ny, nz = s.shape; u = .06
     prof = inflow(zc) * u; prof[0] = 0; ft = nx / u; rms = np.where(zc > 0, .15, 0) * np.clip(2 - zc / 60, 0, 1) * u; spin, steps = int(through[0] * ft), int(sum(through) * ft)
-    m, log = run(s, prof, steps, spin, 10, .5005, .12, 0, 0, threads, z0=ROUGH / dx, rms=rms, eddy=20 / dx); m = m / u; m[:, s] = np.nan
+    m, log = run(s, prof, steps, spin, 10, TAU[site], .12, 0, 0, threads, z0=ROUGH / dx, rms=rms, eddy=20 / dx); m = m / u; m[:, s] = np.nan
     c, (d, e), R = np.array(SITES[site][:2]), frame(deg), SITES[site][2]; crowns = {}
     for t in city['trees']:
         v = np.array(t[:2]) - c; a, b = v @ d, v @ e
@@ -52,10 +53,10 @@ def main(site, deg, dx, threads=4, tag='', through=(3, 4)):
         for k, p in dict(tower=TOWER, paper=(910.3, 634.7)).items():
             v = np.array(p) - c; towers[k] = [[z, *[None if np.isnan(x) else round(float(x), 4) for x in sample(m, dx, v @ d, v @ e, z, site)]] for z in (3.6, 7.1, 11.3, 14.7, 17.9, 22.4, 26.1, 29.2, 31.7)]
     fl = [float(np.nansum(m[0, x, :, 1:-1])) for x in (2, nx // 4, nx // 2, 3 * nx // 4, nx - 3)]
-    name = f'{site}-{deg:03d}-{dx:g}{tag}'; out = dict(site=site, windFrom=deg, cell=dx, shape=[nx, ny, nz], steps=steps, spinup=spin, averagingFlowThroughs=through[1], refHeight=30, alpha=ALPHA, groundRoughness=ROUGH, inflowRms=.15, eddyMetres=20, smagorinsky=.12, tau0=.5005, uLattice=u,
+    name = f'{site}-{deg:03d}-{dx:g}{tag}'; out = dict(site=site, windFrom=deg, cell=dx, shape=[nx, ny, nz], steps=steps, spinup=spin, averagingFlowThroughs=through[1], refHeight=30, alpha=ALPHA, groundRoughness=ROUGH, inflowRms=.15, eddyMetres=20, smagorinsky=.12, tau0=TAU[site], uLattice=u,
         solidFraction=round(float(s[:, :, 1:].mean()), 4), frontalMaxHeight=round(float(top.max()), 1), meanFluxByPlane=[round(f / fl[0], 4) for f in fl], maxSpeed=round(float(np.nanmax(np.linalg.norm(m[:3], axis=0))), 3),
         crowns=crowns, towers=towers, log=[{k: l[k] for k in ('step', 'energy')} for l in log], solverSeconds=log[-1]['seconds'], mlups=log[-1]['mlups'], memoryMB=round(s.size * (19 * 8 + 17) / 1e6))
-    Path('cache/fields').mkdir(exist_ok=True); np.savez_compressed(f'cache/fields/{name}.npz', m=m.astype(np.float16), zc=zc)
+    Path('cache/fields').mkdir(parents=True, exist_ok=True); np.savez_compressed(f'cache/fields/{name}.npz', m=m.astype(np.float16), zc=zc)
     Path('results/turntable').mkdir(exist_ok=True); json.dump(out, open(f'results/turntable/{name}.json', 'w'))
     v = [x for x in crowns.values() if x is not None]; print(name, s.shape, 'sec', round(time.time() - t0), 'flux', out['meanFluxByPlane'], 'max', out['maxSpeed'], 'crowns', len(v), '/', len(crowns), 'median', round(float(np.median(v)), 3), flush=True)
 if __name__ == '__main__': main(sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 4, through=(2, 3) if float(sys.argv[3]) < 3 else (3, 4))
