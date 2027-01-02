@@ -1,0 +1,26 @@
+<h2>What is measured here, and what is not</h2>
+<p>This page shows the roofs, trees and river of Kleinbasel, one day of wind from a weather station, and air that was computed for this project. It cannot tell you how hard the wind blew on any tree, and it is no safety advice.</p>
+<h3>Four kinds of information</h3>
+<table>
+<tr><th>Measured</th><td>Roof shapes, ground and tree heights from surveys. Wind at the station Basel-Binningen. Wind speeds between nine blocks in a Japanese wind tunnel. The wind profile at Sperrstrasse, 2001 to 2002.</td></tr>
+<tr><th>Geometry</th><td>Sightlines. From five heights in the crown, five directions look into the wind for 100 m. A line is clear if it passes above every roof. This counts obstacles. It is not a wind speed.</td></tr>
+<tr><th>Computed</th><td>The dark threads, the flying leaves’ air, and the numbers called “computed”. They come from our own flow solver. Only mean wind, relative to an assumed wind at 30 m height. Shown only inside the dashed circle, and only for two wind directions, 221° and 41°.</td></tr>
+<tr><th>Drawn</th><td>Crown shapes, the leaf and how it tumbles, colours, smoke and sound.</td></tr>
+</table>
+<h3>How good is the computed air?</h3>
+<p>We tested the solver on two published wind tunnel experiments. Around a single block its speeds correlate with the measurements at 0.94, but the calm zone behind the block is too long: 3.0 block widths instead of 1.8. Between nine blocks the correlation is 0.88, with an average error of 11% of the wind at roof height. Only 45% of those points meet the common 25% tolerance, where 66% is the usual bar. So it finds the pattern, not the exact numbers.</p>
+<p>For Basel itself nothing has been validated. The ground in the computation is flat, there are no trees in it, walls are stepped, and heat plays no role. The live tunnel is cruder still: it has only two dimensions, and with coarser cells the calm zone behind a block grew from 4 to 9 block heights. Read it as a toy that follows the rules of flow.</p>
+<h3>Where the data come from</h3>
+<table>
+<tr><th>Roofs</th><td>swissBUILDINGS3D 3.0, release 2024, source year 2021. © swisstopo. Against the 2023 surface survey the typical height difference is 0.6 m. The flat roofs of the first prototype were off by 1.9 m.</td></tr>
+<tr><th>Ground, tree heights</th><td>swissALTI3D 2025 and swissSURFACE3D Raster 2023. © swisstopo. Tree heights are estimates from the surface survey.</td></tr>
+<tr><th>Trees</th><td>Tree register, Stadtgärtnerei Basel-Stadt, CC BY 4.0. 617 of 848 trees are shown. The others had no plausible height or were planted after the survey. Private trees can be missing.</td></tr>
+<tr><th>River, streets</th><td>Amtliche Vermessung, Kanton Basel-Stadt, CC BY 4.0.</td></tr>
+<tr><th>Wind</th><td>MeteoSwiss, station Basel-Binningen, 1 January 2027, 00:00 to 21:40 UTC. Ten-minute means and the strongest one-second gust. The station is outside this quarter.</td></tr>
+<tr><th>Nine blocks</th><td>Architectural Institute of Japan, benchmark case C, <a href="https://zenodo.org/records/15401792">Zenodo 15401792</a>, CC BY 4.0. Case A, <a href="https://zenodo.org/records/15050148">Zenodo 15050148</a>, was used to test the solver.</td></tr>
+<tr><th>Tower</th><td>Andreas Christen, dissertation, University of Basel, 2005, Fig. 4.8. Read from the printed figure by eye, so about ±0.02.</td></tr>
+</table>
+<h3>The tunnel in Hamburg</h3>
+<p>In 2003 researchers at the University of Hamburg built Kleinbasel at 1:300, with more than 3,000 buildings, and measured the air above it. We found descriptions of this experiment, but no public copy of its measurements. Nothing on this page comes from it.</p>
+<h3>Made with</h3>
+<p>Three.js (MIT), Schibsted Grotesk (SIL Open Font License). Source code, experiments and a full list of limits: <a href="https://github.com/blackmath88/wind">github.com/blackmath88/wind</a>. This page works offline and sends nothing.</p>

@@ -11,6 +11,13 @@ def score(p, o, W=.05, D=.25):
     hit = (np.abs(d) <= W) | (a & (np.abs(d) <= D * np.abs(o)))
     return dict(n=int(ok.sum()), excluded=int((~ok).sum()), bias=round(float(d.mean()), 4), mae=round(float(np.abs(d).mean()), 4), rmse=round(float(np.sqrt((d**2).mean())), 4),
         hitRate=round(float(hit.mean()), 3), fac2=round(float(((p[a] / o[a] >= .5) & (p[a] / o[a] <= 2)).mean()), 3) if a.any() else None, r=round(float(np.corrcoef(p, o)[0, 1]), 3) if len(p) > 2 and p.std() > 0 and o.std() > 0 else None)
+def pair(a, b, tol=1e-6):
+    """Match two lists of readings by position. Refuses different units or places instead of guessing."""
+    if len(a) != len(b): raise ValueError('position lists differ in length')
+    for p, q in zip(a, b):
+        if p['unit'] != q['unit']: raise ValueError(f"unit mismatch: {p['unit']} and {q['unit']}")
+        if max(abs(p[k] - q[k]) for k in 'xyz') > tol: raise ValueError('position mismatch')
+    return [p['v'] for p in a], [q['v'] for q in b]
 def interp(m, x, y, z):
     p = np.array([x, y, z]); i = np.floor(p).astype(int); f = p - i; v = m[:, i[0]:i[0]+2, i[1]:i[1]+2, i[2]:i[2]+2]
     w = np.einsum('i,j,k->ijk', *[np.array([1 - t, t]) for t in f]); ok = np.isfinite(v[0]); return (np.where(ok, v, 0) * w).sum((1, 2, 3)) / (w * ok).sum() if (w * ok).sum() > .3 else np.full(4, np.nan)

@@ -1,0 +1,49 @@
+{
+ "kind": "geometry against computed flow, no observations",
+ "per": [
+  {
+   "run": "rhein-41-4",
+   "crowns": 59,
+   "excluded": 0,
+   "rhoClear": -0.236,
+   "rhoAngle": -0.416,
+   "nOpen": 0,
+   "meanOpen": null,
+   "nBlocked": 57,
+   "meanBlocked": 0.168,
+   "blockedAbove80": 0,
+   "flux": [
+    1,
+    1.0019,
+    1.0039,
+    1.0027,
+    1.0019
+   ]
+  },
+  {
+   "run": "rhein-221-4",
+   "crowns": 59,
+   "excluded": 0,
+   "rhoClear": 0.556,
+   "rhoAngle": 0.555,
+   "nOpen": 52,
+   "meanOpen": 0.656,
+   "nBlocked": 2,
+   "meanBlocked": 0.16,
+   "blockedAbove80": 0,
+   "flux": [
+    1,
+    0.9997,
+    1.002,
+    1.0025,
+    1.0012
+   ]
+  }
+ ],
+ "resolution": [],
+ "atlas": null,
+ "krimLinde": {
+  "41@4": 0.1225,
+  "221@4": 0.6504
+ }
+}

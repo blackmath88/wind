@@ -4,3 +4,4 @@ scene.json
 bundle.js
 .venv/
 lab/lbm
+__pycache__/
